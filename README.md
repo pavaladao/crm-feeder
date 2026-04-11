@@ -1,5 +1,10 @@
 # CRM Bot — Phase 1: Telegram webhook
 
+## Repository
+
+- **Default branch:** `main` (the remote `master` branch was removed; use `main` for clones and PRs).
+- **GitHub:** https://github.com/pavaladao/crm-feeder
+
 ## Layout
 
 | Path | Description |

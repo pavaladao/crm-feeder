@@ -12,6 +12,7 @@ Skim relevant skills when the task matches: **`.cursor/skills/env-local-sync/SKI
 
 ## Constraints
 
+- **Git:** Default branch is **`main`**; upstream **https://github.com/pavaladao/crm-feeder**.
 - **Docker:** `docker compose up` from repo root; API listens on **8000**; `BOT_TOKEN` must match the bot and the path segment in `/webhook/{token}`. Compose includes **PostgreSQL**, **Redis**, and an **RQ worker**; set **`POSTGRES_*`** and **`REDIS_URL`** in `.env` for `api`/`worker` (see `.env.example`; Compose does not substitute defaults — values must come from `.env`). Empty `REDIS_URL` in app code disables enqueue when not using Compose. The `api` service sets `POSTGRES_HOST=db`; on the host use `POSTGRES_HOST=localhost`.
 - **docker-compose.yml:** Do **not** use shell-style default substitution (e.g. `${VAR:-default}`). Pass through **`${VAR}`** only and document required values in **`.env.example`** / README.
 - **Local run:** `alembic upgrade head` then `uvicorn app.main:app --reload --port 8000` after `pip install -r requirements.txt` and `.env` from `.env.example` when present (PostgreSQL must match the `POSTGRES_*` credentials).
