@@ -1,0 +1,11 @@
+# fastapi 0.111 pinned starlette 0.37.2 (CVE-2024-47874, CVE-2025-54121); keep starlette >= 0.47.2 via current fastapi
+fastapi==0.135.3
+uvicorn[standard]==0.34.0
+python-dotenv==1.0.1
+httpx==0.28.1
+pytest==8.3.5
+sqlmodel==0.0.22
+alembic==1.14.1
+psycopg2-binary==2.9.10
+redis==5.2.1
+rq==2.1.0

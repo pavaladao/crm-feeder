@@ -1,0 +1,20 @@
+---
+description: Read project docs and skills before code; keep docs in sync with new conventions
+alwaysApply: true
+---
+
+# Documentation-first
+
+## Before changing behavior or adding features
+
+1. Read **README.md** → **`.cursor/ARCHITECTURE.md`** → **`.cursor/ROADMAP.md`** (and **`.cursor/AGENT.md`** for entry constraints). Use relevant **Cursor skills** when they match the task (e.g. DB migrations, LLM patterns).
+2. If the change introduces a **new convention** (env vars, folder layout, migration process, LLM schema), update the **appropriate doc** in `.cursor/` or README so the next agent or human does not rely on chat history alone.
+
+## Do not
+
+- Rely only on stale chat context when `.cursor/` or README already defines the system.
+- Add a feature that belongs in ROADMAP/ARCHITECTURE without at least a short note in those files when it affects how the system is understood or operated.
+
+## Minimal diffs
+
+Prefer focused changes; do not refactor unrelated code or expand scope beyond the task unless the roadmap phase requires it.

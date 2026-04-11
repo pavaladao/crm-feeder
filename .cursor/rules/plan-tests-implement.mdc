@@ -1,0 +1,23 @@
+---
+description: Plan briefly, write or extend tests first, then implement until green
+alwaysApply: true
+---
+
+# Plan → tests → implement
+
+## Per feature or non-trivial fix
+
+1. **Plan** — Short plan: goal, files touched, edge cases (issue comment, task note, or a new subsection in **`.cursor/ROADMAP.md`** if it tracks phase work).
+2. **Tests first** — Add or update tests before or alongside implementation (not after a large unverified change):
+   - **Unit:** pure logic (e.g. prompt building, Pydantic models).
+   - **API:** webhook happy path, auth/token failures; DB assertions once persistence exists.
+   - **Integration (optional):** Docker Compose test profile + real DB when needed.
+3. **Implement** — Code until tests pass; keep changes minimal and aligned with existing style.
+
+## When tests are not yet scaffolded
+
+If `tests/` or pytest is missing, **add minimal scaffolding** (e.g. one smoke test for `/health`) as the first step before behavior changes, unless the task is explicitly docs-only.
+
+## Green bar
+
+Do not consider the task done until **new or updated tests** cover the change and pass locally or in CI when available.

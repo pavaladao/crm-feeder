@@ -1,0 +1,16 @@
+---
+description: docker-compose.yml must not embed default values; use .env only
+alwaysApply: true
+---
+
+# Docker Compose and environment
+
+## Rule
+
+- In **`docker-compose.yml`**, do **not** use default parameter substitution such as **`${VAR:-default}`** or **`${VAR-default}`**.
+- Use **`${VAR}`** pass-through only. Required values belong in **`.env`** (and **`.env.example`** with comments).
+- When adding a new interpolated variable, update **`.env.example`** and merge into the developer **`.env`** per **`.cursor/skills/env-local-sync/SKILL.md`**.
+
+## Why
+
+Defaults in Compose hide configuration, drift from `.env.example`, and make “what runs in CI vs locally” harder to see in one place.
