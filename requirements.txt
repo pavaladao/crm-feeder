@@ -9,3 +9,5 @@ alembic==1.14.1
 psycopg2-binary==2.9.10
 redis==5.2.1
 rq==2.1.0
+# Stage 3 relevance (sentence-transformers + PyTorch; first run downloads the model)
+sentence-transformers==3.3.1

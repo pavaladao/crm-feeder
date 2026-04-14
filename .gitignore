@@ -134,6 +134,9 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Sentence-transformers / local embedding cache (see EMBEDDING_CACHE_DIR in .env.example)
+/models/
+
 # Environments
 .env
 .envrc
