@@ -1,4 +1,12 @@
-# CRM Bot — Phase 1: Telegram webhook
+# CRM Feeder
+
+CRM Feeder ingests messaging conversations, persists them, and (in later phases) runs a **Conversation Intelligence Pipeline** to produce validated sales insights and CRM output.
+
+## Product specification (scaled system)
+
+The full multi-tenant pipeline—platform adapters, cleaning and PII masking, relevance classification, participant ID, enrichment, RAG, a single LLM insight pass, validation, CRM dispatch, and a learning loop—is specified in **`.cursor/UPDATE.md`**. Use that document as the authoritative blueprint when implementing new stages, models, or APIs. The **implementation order** at the end of that file defines the preferred build sequence.
+
+**Current repository state:** Telegram webhook, PostgreSQL persistence, Redis + **RQ** worker on conversation close (see [ARCHITECTURE.md](.cursor/ARCHITECTURE.md)). The spec targets **Celery + Redis** for pipeline jobs and additional services (embeddings, vector store, Anthropic, Whisper); migrating the worker story is part of scaling toward the spec.
 
 ## Repository
 
@@ -9,8 +17,10 @@
 
 | Path | Description |
 |------|-------------|
+| `.cursor/UPDATE.md` | **Product spec** — pipeline stages, data models, APIs, env vars, tests (authoritative for the scaled product) |
 | `app/main.py` | FastAPI — Telegram webhook |
-| `app/models.py` | SQLModel tables (`Conversation`, `Message`, `ProcessedWebhookUpdate`) |
+| `app/adapters/` | `TelegramAdapter` → `NormalizedMessage` (UPDATE §5) |
+| `app/models/` | SQLModel tables (`tables.py`); pipeline dataclasses (UPDATE §4) |
 | `app/db.py` | SQLAlchemy engine and `get_session` dependency |
 | `app/persistence.py` | DB helpers (append message, close conversation, idempotency) |
 | `app/queue_client.py` | RQ enqueue for post-close jobs (no-op if `REDIS_URL` unset) |
@@ -27,6 +37,8 @@ pip install -r requirements.txt
 cp .env.example .env
 # edit .env: BOT_TOKEN, POSTGRES_*, optional REDIS_URL for background jobs (see .env.example)
 ```
+
+Future pipeline-related environment variables (Anthropic, embeddings, Chroma, Whisper, etc.) are listed in **`.cursor/UPDATE.md` §17**; add them to `.env` / `.env.example` when those features are implemented (see **`.cursor/skills/env-local-sync/SKILL.md`**).
 
 ## Database (PostgreSQL)
 
@@ -106,10 +118,7 @@ python scripts/register_webhook.py https://abc123.ngrok-free.app
 
 ## Next steps
 
-- [x] Persist conversations in PostgreSQL (see `alembic/`, `app/models.py`)
-- [x] Redis + RQ worker; post-close job enqueued on `/close` (stub in `app/worker_tasks.py`; LLM in a later phase)
-- [ ] Call Ollama when a session closes
-- [ ] Detect session timeout (no message for 30 minutes)
+See **[`.cursor/ROADMAP.md`](.cursor/ROADMAP.md)** for phased work toward **`.cursor/UPDATE.md`**.
 
 ## Tests
 

@@ -11,6 +11,8 @@ os.environ["POSTGRES_PASSWORD"] = "pytest"
 os.environ["POSTGRES_DB"] = "pytest"
 os.environ["POSTGRES_HOST"] = "127.0.0.1"
 os.environ["POSTGRES_PORT"] = "5432"
+# Webhook tests do not send X-Telegram-Bot-Api-Secret-Token; adapter allows when unset.
+os.environ.pop("TELEGRAM_WEBHOOK_SECRET", None)
 
 import pytest
 from sqlalchemy.pool import StaticPool
